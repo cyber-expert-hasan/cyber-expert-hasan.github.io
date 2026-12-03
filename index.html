@@ -239,14 +239,1198 @@ document.getElementById('close').onclick=()=>modal.classList.remove('on');
 modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
 
 document.getElementById('form').onsubmit=function(e){
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim()||'Anonymous';
-  const service=document.getElementById('service').value;
-  const problem=document.getElementById('problem').value.trim();
-  if(!service||!problem){alert('Please select a service and describe your problem.');return}
-  const msg='🔐 *New Support Request*%0A%0A👤 *Name:* '+encodeURIComponent(name)+'%0A🛠️ *Service:* '+encodeURIComponent(service)+'%0A%0A📝 *Problem Description:*%0A'+encodeURIComponent(problem);
-  window.open('https://wa.me/96875229814?text='+msg,'_blank');
-};
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CYBER SECURITY EXPERT | Official Bio & Support</title>
+  
+  <!-- Google Fonts: Orbitron & Rajdhani & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME CONFIGURATION
+       ========================================================================== */
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0b1021;
+      --card-bg: rgba(13, 19, 38, 0.85);
+      --card-inner-bg: rgba(17, 25, 48, 0.9);
+      --input-bg: rgba(9, 13, 26, 0.95);
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff007f;
+      --neon-purple: #8a2be2;
+      --neon-blue: #3b82f6;
+      --neon-green: #25d366;
+      --text-main: #ffffff;
+      --text-muted: #8b9bb4;
+      --border-subtle: rgba(0, 240, 255, 0.22);
+      --border-pink: rgba(255, 0, 127, 0.35);
+      --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.35);
+      --glow-pink: 0 0 18px rgba(255, 0, 127, 0.4);
+      --gradient-main: linear-gradient(90deg, #00f0ff, #a855f7, #ff007f);
+      --gradient-btn: linear-gradient(90deg, #10d8f5 0%, #c048f2 50%, #ff2a85 100%);
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 25px 14px 50px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       CANVAS PARTICLE NETWORK BACKGROUND
+       ========================================================================== */
+    #cyber-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 15%, #111936 0%, #060913 70%);
+    }
+
+    /* Ambient Glowing Orbs */
+    .ambient-glow-top {
+      position: fixed;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.14), rgba(255, 0, 127, 0.1), transparent 70%);
+      filter: blur(45px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow-bottom {
+      position: fixed;
+      bottom: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 460px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 0, 127, 0.14), rgba(0, 240, 255, 0.08), transparent 70%);
+      filter: blur(50px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER
+       ========================================================================== */
+    .main-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeSlideUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       PROFILE AVATAR SECTION
+       ========================================================================== */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+
+    .avatar-ring-container {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.45), 0 0 35px rgba(255, 0, 127, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: pulseRing 3.5s infinite alternate;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), 0 0 30px rgba(255, 0, 127, 0.25);
+      }
+      100% {
+        box-shadow: 0 0 32px rgba(0, 240, 255, 0.65), 0 0 42px rgba(255, 0, 127, 0.55);
+      }
+    }
+
+    .avatar-ring-container::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(0, 240, 255, 0.4);
+      animation: spinSlow 14s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #090e1d;
+      border: 2px solid #060913;
+      position: relative;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==========================================================================
+       NEON TITLE BANNERS
+       ========================================================================== */
+    .title-banner {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(16, 24, 48, 0.92), rgba(10, 15, 32, 0.95));
+      border: 1px solid rgba(255, 0, 127, 0.45);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.16), inset 0 0 12px rgba(0, 240, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      animation: shineSweep 4.5s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      45% { left: 140%; }
+      100% { left: 140%; }
+    }
+
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 45%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+    }
+
+    .sub-banner {
+      width: 82%;
+      background: rgba(12, 18, 38, 0.9);
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      border-radius: 12px;
+      padding: 9px 14px;
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.14);
+    }
+
+    .sub-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       GLASSMORPHISM SECTION CARDS
+       ========================================================================== */
+    .cyber-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 20px 18px;
+      position: relative;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(0, 240, 255, 0.04);
+    }
+
+    /* Gradient Neon Border Effect */
+    .cyber-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1.2px;
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.55), rgba(138, 43, 226, 0.35), rgba(255, 0, 127, 0.55));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+    }
+
+    .section-heading .badge-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 0, 127, 0.25));
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #ff4da6;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+
+    /* ==========================================================================
+       6 SOCIAL & INFO BUTTONS GRID (2x3)
+       ========================================================================== */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .social-btn {
+      background: var(--card-inner-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    .social-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 0, 127, 0.12));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.22);
+    }
+
+    .social-btn:hover::before {
+      opacity: 1;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-btn i {
+      font-size: 1.25rem;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn:hover i {
+      transform: scale(1.12);
+    }
+
+    .social-btn span {
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.3px;
+    }
+
+    /* Platform Specific Icon Colors */
+    .btn-fb i { color: #1877f2; text-shadow: 0 0 10px rgba(24, 119, 242, 0.5); }
+    .btn-tt i { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.55); }
+    .btn-ig i {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(214, 36, 159, 0.45));
+    }
+    .btn-tg i { color: #26a5e4; text-shadow: 0 0 10px rgba(38, 165, 228, 0.55); }
+    .btn-wa i { color: #25d366; text-shadow: 0 0 10px rgba(37, 211, 102, 0.55); }
+    .btn-info i { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.55); }
+
+    /* ==========================================================================
+       PROBLEM SUBMISSION FORM SECTION
+       ========================================================================== */
+    .form-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+    }
+
+    .form-heading i {
+      color: #ff4da6;
+      font-size: 1.1rem;
+      filter: drop-shadow(0 0 8px rgba(255, 77, 166, 0.5));
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #38bdf8;
+      letter-spacing: 0.3px;
+    }
+
+    .cyber-input,
+    .cyber-select,
+    .cyber-textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition-smooth);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .cyber-input::placeholder,
+    .cyber-textarea::placeholder {
+      color: #64748b;
+    }
+
+    .cyber-input:focus,
+    .cyber-select:focus,
+    .cyber-textarea:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25), inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .cyber-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    .cyber-select option {
+      background-color: #0b1021;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    .cyber-textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .submit-tg-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: var(--gradient-btn);
+      background-size: 200% auto;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(192, 72, 242, 0.45);
+      transition: var(--transition-smooth);
+    }
+
+    .submit-tg-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 240, 255, 0.5);
+    }
+
+    .submit-tg-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-tg-btn i {
+      font-size: 1.15rem;
+    }
+
+    /* ==========================================================================
+       MY INFORMATION POP-UP MODAL (MATCHING VIDEO 00:16 - 00:17)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.32s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(180deg, #0d1429 0%, #080c1a 100%);
+      border-radius: 22px;
+      padding: 24px 20px 26px;
+      position: relative;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.22), 0 0 45px rgba(255, 0, 127, 0.2);
+      transform: scale(0.9) translateY(15px);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 0, 127, 0.22);
+      color: #ffffff;
+      border-color: var(--neon-pink);
+      transform: rotate(90deg);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-top: 4px;
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00f0ff, #c084fc, #ff2a85);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .info-item {
+      background: rgba(16, 24, 46, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 13px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: var(--transition-smooth);
+    }
+
+    .info-item:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      background: rgba(21, 32, 60, 0.95);
+    }
+
+    .info-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .info-icon-box.purple { color: #a855f7; border-color: rgba(168, 85, 247, 0.35); background: rgba(168, 85, 247, 0.12); }
+    .info-icon-box.pink { color: #ec4899; border-color: rgba(236, 72, 153, 0.35); background: rgba(236, 72, 153, 0.12); }
+    .info-icon-box.cyan { color: #00f0ff; border-color: rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.12); }
+    .info-icon-box.blue { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+    .info-icon-box.amber { color: #f59e0b; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .info-icon-box.indigo { color: #818cf8; border-color: rgba(129, 140, 248, 0.35); background: rgba(129, 140, 248, 0.12); }
+
+    .info-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .cyber-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(13, 20, 40, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .cyber-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .cyber-toast i {
+      color: var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .cyber-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .cyber-footer span {
+      color: var(--neon-cyan);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TWEAKS
+       ========================================================================== */
+    @media (max-width: 370px) {
+      .main-title {
+        font-size: 1rem;
+        letter-spacing: 1.4px;
+      }
+      .sub-title {
+        font-size: 0.7rem;
+      }
+      .social-btn {
+        padding: 12px 8px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Cyber Network Background -->
+  <canvas id="cyber-canvas"></canvas>
+  <div class="ambient-glow-top"></div>
+  <div class="ambient-glow-bottom"></div>
+
+  <!-- Main Content Container -->
+  <main class="main-wrapper">
+
+    <!-- Profile Header Section -->
+    <header class="profile-header">
+      <div class="avatar-ring-container">
+        <div class="avatar-inner">
+          <!-- আপনার নিজের ছবির লিংক বা ফাইল নাম এখানে পরিবর্তন করতে পারেন -->
+          <img 
+            src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=400&q=80" 
+            alt="Cyber Security Expert Profile" 
+            id="profileImage"
+          />
+        </div>
+      </div>
+
+      <div class="title-banner">
+        <h1 class="main-title">CYBER SECURITY EXPERT</h1>
+      </div>
+
+      <div class="sub-banner">
+        <p class="sub-title">YOUR XAMAI B4UND</p>
+      </div>
+    </header>
+
+    <!-- Section 1: MY INFORMATION (6 Boxes Grid) -->
+    <section class="cyber-card" aria-label="My Information and Social Links">
+      <div class="section-heading">
+        <div class="badge-icon">
+          <i class="fa-solid fa-id-card"></i>
+        </div>
+        <span>MY INFORMATION</span>
+      </div>
+
+      <div class="social-grid">
+        <!-- 1. Facebook -->
+        <a 
+          href="https://www.facebook.com/share/1EC1ZK5dRa/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="social-btn btn-fb"
+        >
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </a>
+
+        <!-- 2. TikTok -->
+        <a 
+          href="https://www.tiktok.com/@ueuuo?" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="social-btn btn-tt"
+        >
+          <i class="fa-brands fa-tiktok"></i>
+          <span>TikTok</span>
+        </a>
+
+        <!-- 3. Instagram -->
+        <a 
+          href="https://www.instagram.com/boouxmi?fqnt=MTI5aW8yYzdraXZ3Zw==" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="social-btn btn-ig"
+        >
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+
+        <!-- 4. Telegram -->
+        <a 
+          href="https://t.me/fooxmi" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="social-btn btn-tg"
+        >
+          <i class="fa-brands fa-telegram"></i>
+          <span>Telegram</span>
+        </a>
+
+        <!-- 5. WhatsApp -->
+        <a 
+          href="https://wa.me/96875229814" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="social-btn btn-wa"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- 6. My Info (Opens Modal) -->
+        <button type="button" id="openMyInfoBtn" class="social-btn btn-info">
+          <i class="fa-solid fa-user"></i>
+          <span>My Info</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Tell us about your problem (Form) -->
+    <section class="cyber-card" aria-label="Support Form">
+      <div class="form-heading">
+        <i class="fa-solid fa-file-pen"></i>
+        <span>Tell us about your problem</span>
+      </div>
+
+      <form id="telegramSupportForm" novalidate>
+        <!-- Field 1: Your Name (Optional) -->
+        <div class="form-group">
+          <label for="userName" class="form-label">Your Name (Optional)</label>
+          <input 
+            type="text" 
+            id="userName" 
+            class="cyber-input" 
+            placeholder="Enter your name (optional)" 
+            autocomplete="name"
+          />
+        </div>
+
+        <!-- Field 2: Select Problem / Service -->
+        <div class="form-group">
+          <label for="serviceSelect" class="form-label">Select Problem / Service</label>
+          <div class="select-wrapper">
+            <select id="serviceSelect" class="cyber-select">
+              <option value="">-- Select a Service --</option>
+              <option value="Facebook Account Recovery">Facebook Account Recovery</option>
+              <option value="Instagram Account Recovery">Instagram Account Recovery</option>
+              <option value="TikTok Account Recovery">TikTok Account Recovery</option>
+              <option value="WhatsApp / Telegram Security">WhatsApp / Telegram Security</option>
+              <option value="Page / Channel Copyright & Security">Page / Channel Copyright & Security</option>
+              <option value="Cyber Security Consultation">Cyber Security Consultation</option>
+              <option value="Other Issue">Other Issue</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Field 3: Describe Your Problem -->
+        <div class="form-group">
+          <label for="problemDescription" class="form-label">Describe Your Problem</label>
+          <textarea 
+            id="problemDescription" 
+            class="cyber-textarea" 
+            placeholder="Write your problem"
+          ></textarea>
+        </div>
+
+        <!-- Submit On Telegram Button -->
+        <button type="submit" class="submit-tg-btn">
+          <i class="fa-brands fa-telegram"></i>
+          <span>Submit On Telegram</span>
+        </button>
+      </form>
+    </section>
+
+    <footer class="cyber-footer">
+      &copy; <span id="currentYear"></span> <span>CYBER SECURITY EXPERT</span> &bull; All Rights Reserved
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       MY INFORMATION POP-UP MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="myInfoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="closeMyInfoBtn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">My Information</h2>
+        <p class="modal-subtitle">Cyber Security Expert</p>
+      </div>
+
+      <div class="info-list">
+        <!-- Full Name -->
+        <div class="info-item">
+          <div class="info-icon-box purple">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">Your Full Name</span>
+          </div>
+        </div>
+
+        <!-- Permanent Address -->
+        <div class="info-item">
+          <div class="info-icon-box pink">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">Permanent Address</span>
+            <span class="info-value">Sylhet, Bangladesh</span>
+          </div>
+        </div>
+
+        <!-- Current Location -->
+        <div class="info-item">
+          <div class="info-icon-box cyan">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">Current Location</span>
+            <span class="info-value">Oman / International</span>
+          </div>
+        </div>
+
+        <!-- Profession / Role -->
+        <div class="info-item">
+          <div class="info-icon-box blue">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">Specialty</span>
+            <span class="info-value">Cyber Security & Account Recovery</span>
+          </div>
+        </div>
+
+        <!-- Contact WhatsApp -->
+        <div class="info-item">
+          <div class="info-icon-box amber">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">WhatsApp Direct</span>
+            <span class="info-value">+968 7522 9814</span>
+          </div>
+        </div>
+
+        <!-- Telegram Handle -->
+        <div class="info-item">
+          <div class="info-icon-box indigo">
+            <i class="fa-brands fa-telegram"></i>
+          </div>
+          <div class="info-details">
+            <span class="info-label">Telegram Username</span>
+            <span class="info-value">@fooxmi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="cyber-toast" id="cyberToast">
+    <i class="fa-solid fa-circle-info"></i>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: PARTICLE NETWORK + MODAL + TELEGRAM REDIRECT
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. Set Current Year
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // 2. Toast Helper Function
+      const toastEl = document.getElementById("cyberToast");
+      const toastText = document.getElementById("toastText");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 3200);
+      }
+
+      // 3. My Info Modal Logic
+      const openModalBtn = document.getElementById("openMyInfoBtn");
+      const closeModalBtn = document.getElementById("closeMyInfoBtn");
+      const myInfoModal = document.getElementById("myInfoModal");
+
+      function openModal() {
+        myInfoModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        myInfoModal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      openModalBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+
+      myInfoModal.addEventListener("click", function (e) {
+        if (e.target === myInfoModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && myInfoModal.classList.contains("active")) {
+          closeModal();
+        }
+      });
+
+      // 4. Form Submission -> Direct Telegram Message (@fooxmi)
+      const supportForm = document.getElementById("telegramSupportForm");
+      const telegramUsername = "fooxmi"; // আপনার টেলিগ্রাম ইউজারনেম
+
+      supportForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nameVal = document.getElementById("userName").value.trim() || "Not Provided";
+        const serviceVal = document.getElementById("serviceSelect").value.trim();
+        const problemVal = document.getElementById("problemDescription").value.trim();
+
+        if (!serviceVal) {
+          showToast("Please select a Problem / Service first!");
+          document.getElementById("serviceSelect").focus();
+          return;
+        }
+
+        if (!problemVal) {
+          showToast("Please describe your problem!");
+          document.getElementById("problemDescription").focus();
+          return;
+        }
+
+        const formattedMessage =
+          `🛡️ *NEW SUPPORT REQUEST* 🛡️\n\n` +
+          `👤 *Name:* ${nameVal}\n` +
+          `⚙️ *Service:* ${serviceVal}\n` +
+          `📝 *Problem Details:*\n${problemVal}`;
+
+        const telegramUrl = `https://t.me/${telegramUsername}?text=${encodeURIComponent(formattedMessage)}`;
+
+        showToast("Redirecting to Telegram...");
+        setTimeout(() => {
+          window.open(telegramUrl, "_blank", "noopener,noreferrer");
+        }, 450);
+      });
+
+      // 5. Cyber Particle Constellation Background Animation
+      const canvas = document.getElementById("cyber-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initParticles();
+      });
+
+      const colors = ["#00f0ff", "#ff007f", "#8a2be2", "#38bdf8"];
+      let particles = [];
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.65;
+          this.vy = (Math.random() - 0.5) * 0.65;
+          this.radius = Math.random() * 2 + 1.1;
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = this.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(Math.floor((width * height) / 14000), 65);
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function connectParticles() {
+        const maxDist = 135;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < maxDist) {
+              const opacity = (1 - dist / maxDist) * 0.28;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0, 240, 255, ${opacity})`;
+              ctx.lineWidth = 0.8;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animateNetwork() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+        }
+        connectParticles();
+        requestAnimationFrame(animateNetwork);
+      }
+
+      initParticles();
+      animateNetwork();
+    })();
+  </script>
 </body>
 </html>
