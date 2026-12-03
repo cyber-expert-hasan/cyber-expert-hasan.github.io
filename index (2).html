@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CYBER SECURITY EXPERT | YOUR XAMAI B4UNO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #07080d;
+      --card-bg: rgba(13, 15, 25, 0.86);
+      --box-bg: rgba(17, 20, 34, 0.92);
+      --input-bg: rgba(10, 12, 22, 0.94);
+      --rgb-cyan: #00e5ff;
+      --rgb-purple: #a855f7;
+      --rgb-pink: #ff2a85;
+      --rgb-gradient: linear-gradient(90deg, #00e5ff 0%, #8b5cf6 50%, #ff2a85 100%);
+      --rgb-gradient-anim: linear-gradient(270deg, #00e5ff, #38bdf8, #a855f7, #ff2a85, #00e5ff);
+      --text-white: #ffffff;
+      --text-muted: #7a869a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px 50px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       DARK CYBER VIDEO + RGB CONSTELLATION BACKGROUND
+       ========================================================================== */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #bg-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0.28;
+      filter: contrast(1.2) saturate(1.25);
+    }
+
+    .bg-dark-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 42, 133, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 25%, rgba(0, 229, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(7, 8, 13, 0.72) 0%, rgba(7, 8, 13, 0.88) 100%);
+    }
+
+    #cyber-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       RGB FLOW ANIMATION KEYFRAMES
+       ========================================================================== */
+    @keyframes rgbFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER
+       ========================================================================== */
+    .wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeUp 0.7s ease-out;
+    }
+
+    /* Profile Header */
+    .header-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .avatar-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: var(--rgb-gradient-anim);
+      background-size: 300% 300%;
+      animation: rgbFlow 5s ease infinite;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.35), 0 0 34px rgba(255, 42, 133, 0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      border-top-color: #ff2a85;
+      border-right-color: #a855f7;
+      border-bottom-color: #00e5ff;
+      animation: spinRing 7s linear infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0b0e18;
+      border: 3px solid #07080d;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* RGB Glowing Border Pill Banners */
+    .rgb-pill {
+      position: relative;
+      background: rgba(12, 14, 24, 0.9);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .rgb-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: var(--rgb-gradient-anim);
+      background-size: 300% 300%;
+      animation: rgbFlow 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .main-banner {
+      width: 100%;
+      padding: 13px 16px;
+    }
+
+    .main-banner h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      background: linear-gradient(90deg, #00e5ff 0%, #38bdf8 45%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .sub-banner {
+      width: 80%;
+      padding: 9px 14px;
+      border-radius: 12px;
+    }
+
+    .sub-banner p {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #00e5ff 0%, #a855f7 55%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    /* RGB Glowing Glass Cards */
+    .panel-card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 20px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    }
+
+    .panel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1.3px;
+      background: var(--rgb-gradient-anim);
+      background-size: 300% 300%;
+      animation: rgbFlow 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .panel-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #00e5ff, #a855f7, #ff2a85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #07080d;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .panel-title-orbitron {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #00e5ff 0%, #a855f7 60%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .panel-title-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, #00e5ff 0%, #a855f7 55%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 2x3 Social Grid (Unified Cyan -> Purple -> Pink RGB Theme) */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .social-box {
+      position: relative;
+      background: var(--box-bg);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 14px;
+      padding: 15px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .social-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      padding: 1.2px;
+      background: var(--rgb-gradient-anim);
+      background-size: 300% 300%;
+      animation: rgbFlow 4.5s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .social-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.25), 0 0 22px rgba(255, 42, 133, 0.22);
+    }
+
+    .social-box:hover::after {
+      opacity: 1;
+    }
+
+    .social-box:active {
+      transform: scale(0.97);
+    }
+
+    /* Unified RGB Gradient Icons Matching the Screenshot Theme */
+    .social-box i {
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 55%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.3));
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, #00e5ff 0%, #a855f7 65%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      width: fit-content;
+    }
+
+    .cyber-input,
+    .cyber-select,
+    .cyber-textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 12px;
+      padding: 14px 15px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cyber-input::placeholder,
+    .cyber-textarea::placeholder {
+      color: #6b768c;
+    }
+
+    .cyber-input:focus,
+    .cyber-select:focus,
+    .cyber-textarea:focus {
+      border-color: var(--rgb-cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25), 0 0 18px rgba(255, 42, 133, 0.18);
+    }
+
+    .select-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .cyber-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .cyber-select option {
+      background: #0d101c;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a855f7;
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    .cyber-textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Unified Cyan -> Purple -> Pink RGB Submit Button (WhatsApp Redirect) */
+    .rgb-submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #00e5ff 0%, #9333ea 50%, #ff2a85 100%);
+      background-size: 200% 200%;
+      animation: rgbFlow 4s ease infinite;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(255, 42, 133, 0.38), 0 0 18px rgba(0, 229, 255, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rgb-submit-btn i {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .rgb-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 229, 255, 0.45), 0 0 26px rgba(255, 42, 133, 0.45);
+    }
+
+    .rgb-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* My Info Modal (Unified RGB Style) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: #0d101c;
+      border-radius: 20px;
+      padding: 22px 18px;
+      position: relative;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.24), 0 0 35px rgba(255, 42, 133, 0.22);
+      animation: popIn 0.25s ease-out;
+    }
+
+    .modal-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1.3px;
+      background: var(--rgb-gradient-anim);
+      background-size: 300% 300%;
+      animation: rgbFlow 5s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      background: linear-gradient(90deg, #00e5ff, #a855f7, #ff2a85);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-head p {
+      font-size: 0.78rem;
+      color: #8b9bb4;
+      margin-top: 2px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      background: #131729;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-row i {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(255, 42, 133, 0.15));
+      color: #00e5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .info-row small {
+      display: block;
+      font-size: 0.7rem;
+      color: #7a869a;
+    }
+
+    .info-row strong {
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    /* Toast Alert */
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0d1120;
+      border: 1px solid #00e5ff;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      z-index: 1100;
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 42, 133, 0.35);
+      white-space: nowrap;
+    }
+
+    .toast-msg.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Dark Video Background Layer -->
+  <div class="bg-video-wrap">
+    <video id="bg-video" autoplay muted loop playsinline>
+      <source src="bg.mp4" type="video/mp4" />
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-blue-and-purple-lines-9970-large.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-dark-overlay"></div>
+
+  <!-- 2. Real-time Dark RGB Cyber Network Animation Canvas -->
+  <canvas id="cyber-bg-canvas"></canvas>
+
+  <main class="wrapper">
+    <!-- Profile Section -->
+    <header class="header-box">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img
+            src="Picsart_26-12-02_04-19-55-854.png"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=400&q=80';"
+            alt="CYBER SECURITY EXPERT"
+          />
+        </div>
+      </div>
+
+      <div class="rgb-pill main-banner">
+        <h1>CYBER SECURITY EXPERT</h1>
+      </div>
+
+      <div class="rgb-pill sub-banner">
+        <p>YOUR XAMAI B4UNO</p>
+      </div>
+    </header>
+
+    <!-- MY INFORMATION Card (6 Boxes with Unified RGB Theme) -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <i class="fa-solid fa-id-badge"></i>
+        </div>
+        <span class="panel-title-orbitron">MY INFORMATION</span>
+      </div>
+
+      <div class="social-grid">
+        <!-- 1. Facebook -->
+        <a href="https://www.facebook.com/share/1EC1ZK5dRa/" target="_blank" rel="noopener noreferrer" class="social-box">
+          <i class="fa-brands fa-facebook-f"></i>
+          <span>Facebook</span>
+        </a>
+
+        <!-- 2. TikTok -->
+        <a href="https://www.tiktok.com/@ueuuo?" target="_blank" rel="noopener noreferrer" class="social-box">
+          <i class="fa-brands fa-tiktok"></i>
+          <span>TikTok</span>
+        </a>
+
+        <!-- 3. Instagram -->
+        <a href="https://www.instagram.com/boouxmi?fqnt=MTI5aW8yYzdraXZ3Zw==" target="_blank" rel="noopener noreferrer" class="social-box">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+
+        <!-- 4. Telegram -->
+        <a href="https://t.me/fooxmi" target="_blank" rel="noopener noreferrer" class="social-box">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Telegram</span>
+        </a>
+
+        <!-- 5. WhatsApp -->
+        <a href="https://wa.me/96875229814" target="_blank" rel="noopener noreferrer" class="social-box">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- 6. My Info -->
+        <button type="button" id="openInfoBtn" class="social-box">
+          <i class="fa-solid fa-user"></i>
+          <span>My Info</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tell us about your problem Card (Unified RGB Button -> Submits to WhatsApp) -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <i class="fa-solid fa-file-circle-plus"></i>
+        </div>
+        <span class="panel-title-mono">Tell us about your problem</span>
+      </div>
+
+      <form id="whatsappSupportForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="clientName">Your Name (Optional)</label>
+          <input
+            type="text"
+            id="clientName"
+            class="cyber-input"
+            placeholder="Enter your name (optional)"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="serviceList">Select Problem / Service</label>
+          <div class="select-box">
+            <select id="serviceList" class="cyber-select">
+              <option value="">•- Select a Service -•</option>
+              <!-- TikTok Services -->
+              <option value="TikTok Account Recovery">TikTok Account Recovery</option>
+              <option value="TikTok Suspended Account Appeal Help">TikTok Suspended Account Appeal Help</option>
+              <option value="TikTok Disabled Account Recovery">TikTok Disabled Account Recovery</option>
+              <option value="TikTok Username / Login Issue">TikTok Username / Login Issue</option>
+              <option value="TikTok Verification / Security Guidance">TikTok Verification / Security Guidance</option>
+              <!-- Facebook & Messenger Services -->
+              <option value="Facebook Disabled Account Recovery">Facebook Disabled Account Recovery</option>
+              <option value="Facebook Hacked Account Help">Facebook Hacked Account Help</option>
+              <option value="Facebook Page Access Issue">Facebook Page Access Issue</option>
+              <option value="Facebook Business Manager Access Help">Facebook Business Manager Access Help</option>
+              <option value="Facebook Login / Password Problem">Facebook Login / Password Problem</option>
+              <option value="Messenger Login / Recovery Help">Messenger Login / Recovery Help</option>
+              <!-- Instagram Services -->
+              <option value="Instagram Disabled Account Recovery">Instagram Disabled Account Recovery</option>
+              <option value="Instagram Hacked Account Help">Instagram Hacked Account Help</option>
+              <option value="Instagram Login Issue">Instagram Login Issue</option>
+              <option value="Instagram Username / Email Change Help">Instagram Username / Email Change Help</option>
+              <option value="Instagram Appeal Guidance">Instagram Appeal Guidance</option>
+              <!-- WhatsApp Services -->
+              <option value="WhatsApp Account Banned Support">WhatsApp Account Banned Support</option>
+              <option value="WhatsApp Verification Problem">WhatsApp Verification Problem</option>
+              <option value="WhatsApp Number / Access Issue">WhatsApp Number / Access Issue</option>
+              <option value="WhatsApp Business Account Help">WhatsApp Business Account Help</option>
+              <option value="WhatsApp Backup / Restore Guidance">WhatsApp Backup / Restore Guidance</option>
+              <!-- Gmail & Google Services -->
+              <option value="Gmail Account Recovery Help">Gmail Account Recovery Help</option>
+              <option value="Google Disabled / Locked Account Help">Google Disabled / Locked Account Help</option>
+              <option value="Google Verification Problem">Google Verification Problem</option>
+              <option value="Google Password Reset Support">Google Password Reset Support</option>
+              <!-- YouTube Services -->
+              <option value="YouTube Channel Access Problem">YouTube Channel Access Problem</option>
+              <option value="YouTube Copyright / Strike Guidance">YouTube Copyright / Strike Guidance</option>
+              <option value="YouTube Suspended Channel Appeal Help">YouTube Suspended Channel Appeal Help</option>
+              <!-- Telegram & Twitter/X Services -->
+              <option value="Telegram Account Access Issue">Telegram Account Access Issue</option>
+              <option value="Telegram Login / Number Problem">Telegram Login / Number Problem</option>
+              <option value="Twitter / X Account Recovery">Twitter / X Account Recovery</option>
+              <option value="Twitter / X Suspended">Twitter / X Suspended</option>
+              <!-- Hosting, Security & General Services -->
+              <option value="cPanel / Hosting Login Help">cPanel / Hosting Login Help</option>
+              <option value="Email Recovery / Access Help">Email Recovery / Access Help</option>
+              <option value="2FA / Verification Code Problem">2FA / Verification Code Problem</option>
+              <option value="Security Review / Account Safety Check">Security Review / Account Safety Check</option>
+              <option value="Profile Recovery Assistance">Profile Recovery Assistance</option>
+              <option value="Password Reset / Access Guidance">Password Reset / Access Guidance</option>
+              <option value="Appeal Letter / Support Message Help">Appeal Letter / Support Message Help</option>
+              <option value="Platform Report / Complaint Guidance">Platform Report / Complaint Guidance</option>
+              <option value="Business Account Access Issue">Business Account Access Issue</option>
+              <option value="Creator Account Issue Help">Creator Account Issue Help</option>
+              <option value="General Digital Support Request">General Digital Support Request</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="problemText">Describe Your Problem</label>
+          <textarea
+            id="problemText"
+            class="cyber-textarea"
+            placeholder="Write your problem"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="rgb-submit-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Submit On WhatsApp</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- My Info Popup Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <button type="button" class="close-modal" id="closeInfoBtn" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-head">
+        <h2>My Information</h2>
+        <p>Cyber Security Expert • Official Profile</p>
+      </div>
+
+      <div class="info-rows">
+        <div class="info-row">
+          <i class="fa-solid fa-user-shield"></i>
+          <div>
+            <small>Name / Brand</small>
+            <strong>YOUR XAMAI B4UNO</strong>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-briefcase"></i>
+          <div>
+            <small>Profession</small>
+            <strong>Cyber Security & Account Recovery Expert</strong>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div>
+            <small>WhatsApp Support</small>
+            <strong>+968 7522 9814</strong>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-brands fa-telegram"></i>
+          <div>
+            <small>Telegram Username</small>
+            <strong>@fooxmi</strong>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <small>Availability</small>
+            <strong>24/7 Online Support</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-msg" id="toastBox"></div>
+
+  <script>
+    (function () {
+      // Toast helper
+      const toastBox = document.getElementById("toastBox");
+      let toastTimeout;
+      function notify(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.add("visible");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.remove("visible");
+        }, 3000);
+      }
+
+      // Modal controls
+      const infoModal = document.getElementById("infoModal");
+      document.getElementById("openInfoBtn").addEventListener("click", () => {
+        infoModal.classList.add("open");
+      });
+      document.getElementById("closeInfoBtn").addEventListener("click", () => {
+        infoModal.classList.remove("open");
+      });
+      infoModal.addEventListener("click", (e) => {
+        if (e.target === infoModal) infoModal.classList.remove("open");
+      });
+
+      // Submit Form directly to WhatsApp (+968 7522 9814)
+      const whatsappForm = document.getElementById("whatsappSupportForm");
+      const whatsappNumber = "96875229814";
+
+      whatsappForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("clientName").value.trim() || "Not Provided";
+        const service = document.getElementById("serviceList").value.trim();
+        const details = document.getElementById("problemText").value.trim();
+
+        if (!service) {
+          notify("Please select a Service first!");
+          document.getElementById("serviceList").focus();
+          return;
+        }
+
+        if (!details) {
+          notify("Please write your problem!");
+          document.getElementById("problemText").focus();
+          return;
+        }
+
+        const message =
+          `🛡️ *NEW SUPPORT REQUEST* 🛡️
+
+` +
+          `👤 *Name:* ${name}
+` +
+          `⚙️ *Service:* ${service}
+` +
+          `📝 *Problem:* ${details}`;
+
+        const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        notify("Opening WhatsApp...");
+        setTimeout(() => {
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        }, 350);
+      });
+
+      // ========================================================================
+      // DARK RGB CYBER NETWORK & MOTION CANVAS (CYAN + PURPLE + PINK)
+      // ========================================================================
+      const canvas = document.getElementById("cyber-bg-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, tick = 0;
+      let nodes = [];
+      let pulses = [];
+      const palette = ["#00e5ff", "#a855f7", "#ff2a85", "#38bdf8"];
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        initElements();
+      }
+
+      function initElements() {
+        nodes = [];
+        const total = Math.min(Math.floor((w * h) / 13000), 65);
+        for (let i = 0; i < total; i++) {
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.72,
+            vy: (Math.random() - 0.5) * 0.72,
+            r: Math.random() * 2.2 + 1.1,
+            c: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+
+        pulses = [];
+        for (let i = 0; i < 6; i++) {
+          pulses.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            speed: Math.random() * 1.4 + 0.6,
+            len: Math.random() * 90 + 50,
+            color: i % 2 === 0 ? "rgba(0, 229, 255, 0.25)" : "rgba(255, 42, 133, 0.24)"
+          });
+        }
+      }
+
+      function drawCyberGrid() {
+        const spacing = 46;
+        const offset = (tick * 0.4) % spacing;
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.045)";
+        ctx.lineWidth = 1;
+
+        for (let x = offset; x < w; x += spacing) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = offset; y < h; y += spacing) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+      }
+
+      function drawEnergyStreams() {
+        for (let p of pulses) {
+          p.y += p.speed;
+          if (p.y > h + p.len) {
+            p.y = -p.len;
+            p.x = Math.random() * w;
+          }
+          const grad = ctx.createLinearGradient(p.x, p.y - p.len, p.x, p.y);
+          grad.addColorStop(0, "transparent");
+          grad.addColorStop(1, p.color);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - p.len);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+      }
+
+      function animateBg() {
+        tick++;
+        ctx.clearRect(0, 0, w, h);
+
+        drawCyberGrid();
+        drawEnergyStreams();
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 135) {
+              const alpha = (1 - dist / 135) * 0.3;
+              ctx.beginPath();
+              ctx.strokeStyle = i % 2 === 0 ? `rgba(0, 229, 255, ${alpha})` : `rgba(255, 42, 133, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.c;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = n.c;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        requestAnimationFrame(animateBg);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      animateBg();
+    })();
+  </script>
+</body>
+</html>
