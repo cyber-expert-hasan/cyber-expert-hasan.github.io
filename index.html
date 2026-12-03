@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Cyber Security Expert | Xamai B4uno</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#050510;--card:rgba(14,14,32,.85);--border:rgba(100,120,255,.28);--cyan:#00e5ff;--purple:#b026ff;--text:#e8e8f0;--muted:#9aa0c0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,rgba(0,229,255,.09) 0%,transparent 45%),radial-gradient(ellipse at 80% 85%,rgba(176,38,255,.09) 0%,transparent 45%)}
+.bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:24px 16px 40px}
+
+/* Profile */
+.profile{display:flex;flex-direction:column;align-items:center;margin-bottom:28px;padding-top:10px}
+.avatar-box{position:relative;width:120px;height:120px;margin-bottom:20px}
+.ring{position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#b026ff,#ff2d95,#00e5ff);background-size:300% 300%;animation:spin 4s linear infinite;z-index:0}
+@keyframes spin{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.avatar{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #0a0a18;z-index:1;display:block;background:#111}
+
+.badge{background:linear-gradient(90deg,rgba(0,229,255,.15),rgba(176,38,255,.15));border:1px solid rgba(0,229,255,.4);border-radius:50px;padding:10px 28px;margin-bottom:11px;backdrop-filter:blur(12px)}
+.badge h1{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;letter-spacing:2px;background:linear-gradient(90deg,#00e5ff,#b026ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center}
+.sub{background:rgba(18,18,42,.75);border:1px solid rgba(100,100,200,.28);border-radius:50px;padding:7px 22px;font-size:12px;font-weight:500;letter-spacing:1.6px;color:#c0c0e0;text-transform:uppercase}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:18px;backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.card-h{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.card-h svg{width:20px;height:20px;flex-shrink:0}
+.card-h h2{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;background:linear-gradient(90deg,#00e5ff,#b026ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Social */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.btn{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(22,22,50,.9);border:1px solid rgba(100,120,255,.22);border-radius:13px;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:500;transition:all .25s;cursor:pointer}
+.btn:hover,.btn:active{background:rgba(35,35,75,.95);border-color:rgba(0,229,255,.5);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,229,255,.15)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+
+/* Form */
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:12.5px;font-weight:500;color:#a0b0ff;margin-bottom:7px}
+.fg input,.fg select,.fg textarea{width:100%;padding:13px 15px;background:rgba(8,8,25,.9);border:1px solid rgba(100,120,255,.25);border-radius:12px;color:var(--text);font-size:14.5px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+.fg input::placeholder,.fg textarea::placeholder{color:#555580}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0c0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
+.fg select option{background:#12122a;color:var(--text)}
+.fg textarea{min-height:110px;resize:vertical}
+
+.submit{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(90deg,#00c6ff,#b026ff,#ff2d95);background-size:200% 200%;color:#fff;font-size:15.5px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .3s;box-shadow:0 4px 24px rgba(176,38,255,.35);margin-top:4px}
+.submit:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 8px 28px rgba(176,38,255,.5)}
+.submit:active{transform:translateY(0)}
+.submit svg{width:20px;height:20px}
+
+.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22px;opacity:.7}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
+.overlay.on{opacity:1;visibility:visible}
+.modal{background:linear-gradient(180deg,rgba(16,16,38,.97),rgba(10,10,26,.98));border:1px solid rgba(100,120,255,.32);border-radius:20px;width:100%;max-width:350px;padding:22px 18px 26px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.92) translateY(16px);transition:all .3s;position:relative}
+.overlay.on .modal{transform:scale(1) translateY(0)}
+.m-head{text-align:center;margin-bottom:20px;position:relative}
+.m-head h3{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;background:linear-gradient(90deg,#00e5ff,#b026ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.m-head p{font-size:12.5px;color:var(--muted)}
+.close{position:absolute;top:-2px;right:0;width:30px;height:30px;border:none;background:rgba(255,255,255,.07);border-radius:50%;color:#aaa;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.close:hover{background:rgba(255,255,255,.14);color:#fff}
+.ilist{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;background:rgba(22,22,50,.8);border:1px solid rgba(100,120,255,.18);border-radius:13px;padding:12px 14px}
+.item .ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(176,38,255,.15));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.item .tx{flex:1}
+.item .lb{font-size:11.5px;color:#8890b0;margin-bottom:1px}
+.item .vl{font-size:14.5px;font-weight:500;color:#e8e8f0}
+
+@media(max-width:380px){.badge h1{font-size:12.5px;letter-spacing:1.2px}.btn{font-size:12.5px;padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar-box">
+      <div class="ring"></div>
+      <img src="Picsart_26-12-02_04-19-55-854.png" alt="Profile" class="avatar"/>
+    </div>
+    <div class="badge"><h1>CYBER SECURITY EXPERT</h1></div>
+    <div class="sub">YOUR XAMAI B4UNO</div>
+  </div>
+
+  <!-- My Information -->
+  <div class="card">
+    <div class="card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="2"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#b026ff"/></linearGradient></defs><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <h2>MY INFORMATION</h2>
+    </div>
+    <div class="grid">
+      <a href="https://facebook.com/" class="btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.tiktok.com/@usuuo" class="btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.16 15.3a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V9.18a8.16 8.16 0 0 0 4.76 1.52V7.25a4.85 4.85 0 0 1-1.01-.56z"/></svg>
+        TikTok
+      </a>
+      <a href="https://www.instagram.com/boouxmi" class="btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#ig)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://t.me/" class="btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a href="https://wa.me/96875229814" class="btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button type="button" class="btn" id="openInfo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a0b0ff" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        My Info
+      </button>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="card">
+    <div class="card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="2"><defs><linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#b026ff"/></linearGradient></defs><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <h2>Tell us about your problem</h2>
+    </div>
+    <form id="form">
+      <div class="fg">
+        <label>Your Name (Optional)</label>
+        <input type="text" id="name" placeholder="Enter your name (optional)"/>
+      </div>
+      <div class="fg">
+        <label>Select Problem / Service</label>
+        <select id="service" required>
+          <option value="" disabled selected>•- Select a Service -•</option>
+          <optgroup label="TikTok">
+            <option>TikTok Account Recovery</option>
+            <option>TikTok Suspended Account Appeal Help</option>
+            <option>TikTok Disabled Account Recovery</option>
+            <option>TikTok Username / Login Issue</option>
+            <option>TikTok Verification / Security Guidance</option>
+          </optgroup>
+          <optgroup label="Facebook">
+            <option>Facebook Disabled Account Recovery</option>
+            <option>Facebook Hacked Account Help</option>
+            <option>Facebook Page Access Issue</option>
+            <option>Facebook Business Manager Access Help</option>
+            <option>Facebook Login / Password Problem</option>
+          </optgroup>
+          <optgroup label="Instagram">
+            <option>Instagram Disabled Account Recovery</option>
+            <option>Instagram Hacked Account Help</option>
+            <option>Instagram Login Issue</option>
+            <option>Instagram Username / Email Change Help</option>
+            <option>Instagram Appeal Guidance</option>
+          </optgroup>
+          <optgroup label="WhatsApp">
+            <option>WhatsApp Account Banned Support</option>
+            <option>WhatsApp Verification Problem</option>
+            <option>WhatsApp Number / Access Issue</option>
+            <option>WhatsApp Business Account Help</option>
+            <option>WhatsApp Backup / Restore Guidance</option>
+          </optgroup>
+          <optgroup label="Google / Gmail">
+            <option>Gmail Account Recovery Help</option>
+            <option>Google Disabled / Locked Account Help</option>
+            <option>Google Verification Problem</option>
+            <option>Google Password Reset Support</option>
+          </optgroup>
+          <optgroup label="YouTube">
+            <option>YouTube Channel Access Problem</option>
+            <option>YouTube Copyright / Strike Guidance</option>
+            <option>YouTube Suspended Channel Appeal Help</option>
+          </optgroup>
+          <optgroup label="Telegram">
+            <option>Telegram Account Access Issue</option>
+            <option>Telegram Login / Number Problem</option>
+          </optgroup>
+          <optgroup label="Messenger / X">
+            <option>Messenger Login / Recovery Help</option>
+            <option>Twitter / X Account Recovery</option>
+            <option>Twitter / X Suspended Account Help</option>
+          </optgroup>
+          <optgroup label="Other Services">
+            <option>cPanel / Hosting Login Help</option>
+            <option>Email Recovery / Access Help</option>
+            <option>2FA / Verification Code Problem</option>
+            <option>Security Review / Account Safety Check</option>
+            <option>Profile Recovery Assistance</option>
+            <option>Password Reset / Access Guidance</option>
+            <option>Appeal Letter / Support Message Help</option>
+            <option>Platform Report / Complaint Guidance</option>
+            <option>Business Account Access Issue</option>
+            <option>Creator Account Issue Help</option>
+            <option>General Digital Support Request</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Describe Your Problem</label>
+        <textarea id="problem" placeholder="Write your problem" required></textarea>
+      </div>
+      <button type="submit" class="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Submit On WhatsApp
+      </button>
+    </form>
+  </div>
+
+  <p class="foot">© Cyber Security Expert • Secure & Confidential</p>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="m-head">
+      <button class="close" id="close">×</button>
+      <h3>My Information</h3>
+      <p>Bruno - Cyber Security Expert</p>
+    </div>
+    <div class="ilist">
+      <div class="item"><div class="ic">👤</div><div class="tx"><div class="lb">Full Name</div><div class="vl">Rahim Hasan</div></div></div>
+      <div class="item"><div class="ic">📍</div><div class="tx"><div class="lb">Permanent Address</div><div class="vl">Sylhet Sadar</div></div></div>
+      <div class="item"><div class="ic">🌐</div><div class="tx"><div class="lb">Current Location</div><div class="vl">London</div></div></div>
+      <div class="item"><div class="ic">🎓</div><div class="tx"><div class="lb">Class</div><div class="vl">Class 10</div></div></div>
+      <div class="item"><div class="ic">🎂</div><div class="tx"><div class="lb">Age</div><div class="vl">16 Years</div></div></div>
+      <div class="item"><div class="ic">🌙</div><div class="tx"><div class="lb">Religion</div><div class="vl">Muslim</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+document.getElementById('openInfo').onclick=()=>modal.classList.add('on');
+document.getElementById('close').onclick=()=>modal.classList.remove('on');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
+
+document.getElementById('form').onsubmit=function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim()||'Anonymous';
+  const service=document.getElementById('service').value;
+  const problem=document.getElementById('problem').value.trim();
+  if(!service||!problem){alert('Please select a service and describe your problem.');return}
+  const msg='🔐 *New Support Request*%0A%0A👤 *Name:* '+encodeURIComponent(name)+'%0A🛠️ *Service:* '+encodeURIComponent(service)+'%0A%0A📝 *Problem Description:*%0A'+encodeURIComponent(problem);
+  window.open('https://wa.me/96875229814?text='+msg,'_blank');
+};
+</script>
+</body>
+</html>
